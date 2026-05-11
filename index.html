@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的抖音 - 精彩内容等你来</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --douyin-red: #fe2c55;
+      --douyin-blue: #25f4ee;
+      --dark-bg: #0a0a0a;
+      --card-bg: #161616;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--dark-bg);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      background: radial-gradient(ellipse at 50% 0%, rgba(254, 44, 85, 0.15) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 50%, rgba(37, 244, 238, 0.08) 0%, transparent 50%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--douyin-red), var(--douyin-blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 0 40px rgba(254, 44, 85, 0.3);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(135deg, #fff 0%, var(--douyin-red) 50%, var(--douyin-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.7);
+      max-width: 500px;
+      margin-top: 1rem;
+      position: relative;
+      z-index: 1;
+      line-height: 1.8;
+    }
+
+    .cta-btn {
+      margin-top: 2rem;
+      padding: 1rem 3rem;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--douyin-red), #ff6b8a);
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      z-index: 1;
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(254, 44, 85, 0.4);
+    }
+
+    /* Stats */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-top: 3rem;
+      position: relative;
+      z-index: 1;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--douyin-blue);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 0.3rem;
+    }
+
+    /* Section Common */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 3rem;
+    }
+
+    .section-title span {
+      background: linear-gradient(135deg, var(--douyin-red), var(--douyin-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Video Grid */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .video-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .video-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .video-thumb {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .play-icon {
+      width: 60px;
+      height: 60px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+      transition: background 0.3s;
+    }
+
+    .video-card:hover .play-icon {
+      background: var(--douyin-red);
+    }
+
+    .play-icon::after {
+      content: '';
+      display: block;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 10px 0 10px 18px;
+      border-color: transparent transparent transparent #fff;
+      margin-left: 4px;
+    }
+
+    .video-info {
+      padding: 1rem;
+    }
+
+    .video-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .video-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Topics */
+    .topics {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .topic {
+      padding: 0.5rem 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 50px;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      transition: border-color 0.3s, color 0.3s, background 0.3s;
+    }
+
+    .topic:hover,
+    .topic.active {
+      border-color: var(--douyin-red);
+      color: #fff;
+      background: rgba(254, 44, 85, 0.15);
+    }
+
+    /* Footer CTA */
+    .footer-cta {
+      text-align: center;
+      padding: 5rem 2rem;
+      background: radial-gradient(ellipse at 50% 100%, rgba(254, 44, 85, 0.12) 0%, transparent 60%);
+    }
+
+    .footer-cta h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-cta p {
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 2rem;
+    }
+
+    .douyin-id {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.5rem 1.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Animations */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .avatar { animation: float 4s ease-in-out infinite; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .video-card {
+      opacity: 0;
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .video-card:nth-child(1) { animation-delay: 0.1s; }
+    .video-card:nth-child(2) { animation-delay: 0.2s; }
+    .video-card:nth-child(3) { animation-delay: 0.3s; }
+    .video-card:nth-child(4) { animation-delay: 0.4s; }
+    .video-card:nth-child(5) { animation-delay: 0.5s; }
+    .video-card:nth-child(6) { animation-delay: 0.6s; }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .stats { gap: 1.5rem; }
+      .stat-num { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="avatar">&#127909;</div>
+    <h1>欢迎来到我的抖音</h1>
+    <p>记录生活美好瞬间，分享有趣内容<br>每一天都值得被记录</p>
+    <a href="https://www.douyin.com" target="_blank" class="cta-btn">&#9654; 关注我的抖音号</a>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num" id="fans-count">0</div>
+        <div class="stat-label">粉丝</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="likes-count">0</div>
+        <div class="stat-label">获赞</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="video-count">0</div>
+        <div class="stat-label">作品</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Videos -->
+  <section>
+    <div class="section-title"><span>热门作品</span></div>
+    <div class="topics">
+      <span class="topic active">全部</span>
+      <span class="topic">搞笑</span>
+      <span class="topic">日常</span>
+      <span class="topic">旅行</span>
+      <span class="topic">美食</span>
+    </div>
+    <div class="video-grid">
+      <div class="video-card" onclick="window.open('https://www.douyin.com','_blank')">
+        <div class="video-thumb"><div class="play-icon"></div></div>
+        <div class="video-info">
+          <div class="video-title">&#127775; 超美的日落晚霞，一秒治愈所有不开心</div>
+          <div class="video-meta"><span>&#128064; 12.5w</span><span>&#10084;&#65039; 3.2w</span></div>
+        </div>
+      </div>
+      <div class="video-card" onclick="window.open('https://www.douyin.com','_blank')">
+        <div class="video-thumb"><div class="play-icon"></div></div>
+        <div class="video-info">
+          <div class="video-title">&#127836;&#65039; 挑战全城最好吃的火锅，结果出乎意料！</div>
+          <div class="video-meta"><span>&#128064; 8.7w</span><span>&#10084;&#65039; 2.1w</span></div>
+        </div>
+      </div>
+      <div class="video-card" onclick="window.open('https://www.douyin.com','_blank')">
+        <div class="video-thumb"><div class="play-icon"></div></div>
+        <div class="video-info">
+          <div class="video-title">&#127968; 周末自驾去海边，这条路太美了</div>
+          <div class="video-meta"><span>&#128064; 15.3w</span><span>&#10084;&#65039; 4.8w</span></div>
+        </div>
+      </div>
+      <div class="video-card" onclick="window.open('https://www.douyin.com','_blank')">
+        <div class="video-thumb"><div class="play-icon"></div></div>
+        <div class="video-info">
+          <div class="video-title">&#128514; 当铲屎官试图给猫拍照时…太真实了</div>
+          <div class="video-meta"><span>&#128064; 22.1w</span><span>&#10084;&#65039; 6.5w</span></div>
+        </div>
+      </div>
+      <div class="video-card" onclick="window.open('https://www.douyin.com','_blank')">
+        <div class="video-thumb"><div class="play-icon"></div></div>
+        <div class="video-info">
+          <div class="video-title">&#127912; 街头画画日常，被路人围观了</div>
+          <div class="video-meta"><span>&#128064; 6.4w</span><span>&#10084;&#65039; 1.8w</span></div>
+        </div>
+      </div>
+      <div class="video-card" onclick="window.open('https://www.douyin.com','_blank')">
+        <div class="video-thumb"><div class="play-icon"></div></div>
+        <div class="video-info">
+          <div class="video-title">&#127793; 城市里隐藏的宝藏公园，你去过吗？</div>
+          <div class="video-meta"><span>&#128064; 9.8w</span><span>&#10084;&#65039; 2.9w</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer CTA -->
+  <div class="footer-cta">
+    <h2>更多精彩内容</h2>
+    <p>打开抖音搜索我的抖音号，关注不迷路</p>
+    <a href="https://www.douyin.com" target="_blank" class="cta-btn">&#128241; 打开抖音</a>
+    <div>
+      <div class="douyin-id">抖音号：your_douyin_id</div>
+    </div>
+  </div>
+
+  <script>
+    // Animated counter
+    function animateCount(el, target, suffix) {
+      suffix = suffix || '';
+      let current = 0;
+      const step = Math.ceil(target / 60);
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        el.textContent = (current >= 10000 ? (current / 10000).toFixed(1) + 'w' : current) + suffix;
+      }, 30);
+    }
+
+    // Intersection Observer for stats
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCount(document.getElementById('fans-count'), 56000);
+          animateCount(document.getElementById('likes-count'), 128000);
+          animateCount(document.getElementById('video-count'), 186);
+          statsObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.5 });
+
+    const statsEl = document.querySelector('.stats');
+    if (statsEl) statsObserver.observe(statsEl);
+
+    // Topic filter
+    document.querySelectorAll('.topic').forEach(topic => {
+      topic.addEventListener('click', () => {
+        document.querySelectorAll('.topic').forEach(t => t.classList.remove('active'));
+        topic.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

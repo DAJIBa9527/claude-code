@@ -1,0 +1,438 @@
+/* SBPK_shop 赛博朋克主题样式 */
+
+:root {
+  /* 主背景 */
+  --cyber-bg-primary: #0a0a1a;
+  --cyber-bg-secondary: #1a1a2e;
+  --cyber-bg-card: rgba(26, 26, 46, 0.8);
+
+  /* 霓虹光效 */
+  --cyber-neon-blue: #00f0ff;
+  --cyber-neon-pink: #ff00ff;
+  --cyber-neon-orange: #ff6600;
+  --cyber-neon-green: #00ff41;
+  --cyber-neon-yellow: #ffff00;
+
+  /* 文字 */
+  --cyber-text-primary: #e0e0ff;
+  --cyber-text-secondary: #8888aa;
+  --cyber-text-disabled: #666688;
+
+  /* 边框 */
+  --cyber-border-primary: rgba(0, 240, 255, 0.3);
+  --cyber-border-hover: rgba(0, 240, 255, 0.6);
+
+  /* 阴影 */
+  --cyber-shadow-blue: 0 0 20px rgba(0, 240, 255, 0.5);
+  --cyber-shadow-pink: 0 0 20px rgba(255, 0, 255, 0.5);
+  --cyber-shadow-green: 0 0 20px rgba(0, 255, 65, 0.5);
+}
+
+/* 基础样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--cyber-bg-primary);
+  color: var(--cyber-text-primary);
+  font-family: 'Courier New', monospace;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 矩阵雨背景 */
+.matrix-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.3;
+}
+
+/* 网格背景 */
+.grid-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  z-index: -1;
+}
+
+/* 扫描线效果 */
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 240, 255, 0.03) 50%,
+    transparent 100%
+  );
+  background-size: 100% 4px;
+  animation: scanlines 8s linear infinite;
+  z-index: 1;
+}
+
+@keyframes scanlines {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 10px; }
+}
+
+/* 霓虹发光文字 */
+.neon-text {
+  color: var(--cyber-neon-blue);
+  text-shadow:
+    0 0 10px var(--cyber-neon-blue),
+    0 0 20px var(--cyber-neon-blue),
+    0 0 30px var(--cyber-neon-blue);
+  animation: flicker 2s infinite alternate;
+}
+
+@keyframes flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% {
+    opacity: 1;
+  }
+  20%, 24%, 55% {
+    opacity: 0.5;
+  }
+}
+
+/* 故障文字效果 */
+.glitch-text {
+  position: relative;
+  color: var(--cyber-neon-pink);
+  font-weight: bold;
+  text-transform: uppercase;
+  animation: glitch-skew 1s infinite linear alternate-reverse;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch-text::before {
+  animation: glitch-1 0.3s infinite;
+  color: var(--cyber-neon-blue);
+  z-index: -1;
+}
+
+.glitch-text::after {
+  animation: glitch-2 0.3s infinite;
+  color: var(--cyber-neon-orange);
+  z-index: -2;
+}
+
+@keyframes glitch-skew {
+  0% { transform: skew(0deg); }
+  20% { transform: skew(0deg); }
+  21% { transform: skew(1deg); }
+  22% { transform: skew(0deg); }
+  40% { transform: skew(0deg); }
+  41% { transform: skew(-1deg); }
+  42% { transform: skew(0deg); }
+  100% { transform: skew(0deg); }
+}
+
+@keyframes glitch-1 {
+  0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+  20% { clip-path: inset(20% 0 30% 0); transform: translate(-2px, 2px); }
+  40% { clip-path: inset(50% 0 20% 0); transform: translate(2px, -2px); }
+  60% { clip-path: inset(10% 0 60% 0); transform: translate(-1px, 1px); }
+  80% { clip-path: inset(80% 0 5% 0); transform: translate(1px, -1px); }
+}
+
+@keyframes glitch-2 {
+  0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+  20% { clip-path: inset(80% 0 5% 0); transform: translate(1px, -1px); }
+  40% { clip-path: inset(10% 0 60% 0); transform: translate(-1px, 1px); }
+  60% { clip-path: inset(50% 0 20% 0); transform: translate(2px, -2px); }
+  80% { clip-path: inset(20% 0 30% 0); transform: translate(-2px, 2px); }
+}
+
+/* 导航栏 */
+.navbar {
+  background-color: rgba(26, 26, 46, 0.9);
+  border-bottom: 1px solid var(--cyber-border-primary);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 1rem 0;
+  box-shadow: 0 2px 20px rgba(0, 240, 255, 0.1);
+}
+
+.navbar-brand {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--cyber-neon-blue) !important;
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+
+.navbar-brand:hover {
+  color: white !important;
+  text-shadow: var(--cyber-shadow-blue);
+}
+
+.nav-link {
+  color: var(--cyber-text-secondary) !important;
+  margin: 0 15px;
+  position: relative;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--cyber-neon-blue) !important;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--cyber-neon-blue);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* 按钮样式 */
+.cyber-btn {
+  background: transparent;
+  border: 2px solid var(--cyber-neon-blue);
+  color: var(--cyber-neon-blue);
+  padding: 8px 24px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.cyber-btn:hover {
+  box-shadow: var(--cyber-shadow-blue);
+  color: white;
+  background-color: var(--cyber-neon-blue);
+}
+
+.cyber-btn-pink {
+  border-color: var(--cyber-neon-pink);
+  color: var(--cyber-neon-pink);
+}
+
+.cyber-btn-pink:hover {
+  box-shadow: var(--cyber-shadow-pink);
+  background-color: var(--cyber-neon-pink);
+  color: white;
+}
+
+/* 卡片样式 */
+.card-cyber {
+  background: var(--cyber-bg-card);
+  border: 1px solid var(--cyber-border-primary);
+  border-radius: 0;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-cyber::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.1) 0%, transparent 70%);
+  transform: rotate(45deg);
+  transition: all 0.5s ease;
+  opacity: 0;
+}
+
+.card-cyber:hover::before {
+  opacity: 1;
+}
+
+.card-cyber:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--cyber-shadow-blue);
+  border-color: var(--cyber-border-hover);
+}
+
+/* 商品卡片 */
+.product-card {
+  background: var(--cyber-bg-card);
+  border: 1px solid var(--cyber-border-primary);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.product-image {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(135deg, var(--cyber-bg-primary) 0%, var(--cyber-bg-secondary) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.product-image::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(0, 240, 255, 0.1) 50%,
+    transparent 70%
+  );
+  animation: scan 3s linear infinite;
+}
+
+@keyframes scan {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.product-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--cyber-neon-orange);
+  color: var(--cyber-bg-primary);
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.product-name {
+  color: var(--cyber-text-primary);
+  font-size: 1.1rem;
+  margin: 10px 0;
+  font-weight: bold;
+}
+
+.product-price {
+  color: var(--cyber-neon-green);
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.product-original-price {
+  color: var(--cyber-text-secondary);
+  text-decoration: line-through;
+  font-size: 0.9rem;
+  margin-left: 10px;
+}
+
+/* 输入框样式 */
+.form-control-cyber {
+  background: rgba(26, 26, 46, 0.5);
+  border: 1px solid var(--cyber-border-primary);
+  color: var(--cyber-text-primary);
+  transition: all 0.3s ease;
+}
+
+.form-control-cyber:focus {
+  background: rgba(26, 26, 46, 0.8);
+  border-color: var(--cyber-neon-blue);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+  color: white;
+}
+
+.form-control-cyber::placeholder {
+  color: var(--cyber-text-disabled);
+}
+
+/* 加载动画 */
+.cyber-loader {
+  width: 50px;
+  height: 50px;
+  border: 3px solid var(--cyber-border-primary);
+  border-top: 3px solid var(--cyber-neon-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 页脚 */
+.footer {
+  background: var(--cyber-bg-secondary);
+  border-top: 1px solid var(--cyber-border-primary);
+  margin-top: 50px;
+  padding: 30px 0;
+  color: var(--cyber-text-secondary);
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .navbar-brand {
+    font-size: 1.4rem;
+  }
+
+  .nav-link {
+    margin: 0 10px;
+    font-size: 0.8rem;
+  }
+
+  .product-card {
+    margin-bottom: 20px;
+  }
+}
+
+/* 打字机效果 */
+.typewriter {
+  overflow: hidden;
+  border-right: 2px solid var(--cyber-neon-blue);
+  white-space: nowrap;
+  animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: var(--cyber-neon-blue) }
+}

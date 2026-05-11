@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - SBPK_shop</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 矩阵雨背景 -->
+    <canvas class="matrix-bg" id="matrixCanvas"></canvas>
+    <!-- 网格背景 -->
+    <div class="grid-background"></div>
+    <!-- 扫描线 -->
+    <div class="scanlines"></div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand neon-text" href="/">SBPK_shop</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/"><i class="fas fa-home"></i> 首页</a>
+                <a class="nav-link" href="/register"><i class="fas fa-user-plus"></i> 注册</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 登录表单 -->
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-cyber">
+                    <div class="card-body p-5">
+                        <h2 class="text-center mb-4 neon-text">登录</h2>
+
+                        <form id="loginForm">
+                            <div class="mb-3">
+                                <label for="username" class="form-label">用户名</label>
+                                <input type="text" class="form-control form-control-cyber"
+                                       id="username" name="username" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="password" class="form-label">密码</label>
+                                <input type="password" class="form-control form-control-cyber"
+                                       id="password" name="password" required>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="cyber-btn">
+                                    <i class="fas fa-sign-in-alt"></i> 登录
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="text-center mt-4">
+                            <p class="text-secondary">
+                                还没有账号？ <a href="/register" class="neon-text">立即注册</a>
+                            </p>
+                        </div>
+
+                        <!-- 测试账号 -->
+                        <div class="mt-4 p-3" style="background: rgba(0, 240, 255, 0.1); border-radius: 5px;">
+                            <p class="text-secondary small mb-1">测试账号：</p>
+                            <p class="small mb-0">
+                                用户名: admin / 密码: admin123<br>
+                                用户名: neon_rider / 密码: admin123
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+        // 初始化矩阵雨
+        function initMatrixRain() {
+            const canvas = document.getElementById('matrixCanvas');
+            if (!canvas) return;
+
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%+-/~{[|`]}";
+            const matrixArray = matrix.split("");
+            const fontSize = 10;
+            const columns = canvas.width / fontSize;
+            const drops = [];
+
+            for(let x = 0; x < columns; x++) {
+                drops[x] = 1;
+            }
+
+            function draw() {
+                ctx.fillStyle = 'rgba(10, 10, 26, 0.04)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = '#00f0ff';
+                ctx.font = fontSize + 'px monospace';
+
+                for(let i = 0; i < drops.length; i++) {
+                    const text = matrixArray[Math.floor(Math.random() * matrixArray.length)];
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                    if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+
+            setInterval(draw, 35);
+        }
+
+        // 处理登录
+        $(document).ready(function() {
+            initMatrixRain();
+
+            $('#loginForm').on('submit', function(e) {
+                e.preventDefault();
+
+                const username = $('#username').val();
+                const password = $('#password').val();
+
+                $.ajax({
+                    url: '/api/auth/login',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        username: username,
+                        password: password
+                    }),
+                    success: function(response) {
+                        if (response.code === 200) {
+                            localStorage.setItem('token', response.data);
+                            window.location.href = '/';
+                        } else {
+                            alert(response.msg);
+                        }
+                    },
+                    error: function(xhr) {
+                        alert(xhr.responseJSON?.msg || '登录失败');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

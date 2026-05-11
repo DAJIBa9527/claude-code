@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/Administrator/.claude/**)",
+      "Bash(ls:*)",
+      "WebFetch",
+      "Bash(git commit:*)",
+      "Bash(gh auth *)"
+    ]
+  }
+}
